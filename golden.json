@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q01",
+    "question": "What is WordPress and what components commonly make up an installation?",
+    "relevant_sources": [
+      "wordpress_basics.md"
+    ]
+  },
+  {
+    "id": "q02",
+    "question": "What should be done before major WordPress updates?",
+    "relevant_sources": [
+      "wordpress_basics.md"
+    ]
+  },
+  {
+    "id": "q03",
+    "question": "Where should custom WordPress functionality generally be placed?",
+    "relevant_sources": [
+      "wordpress_basics.md"
+    ]
+  },
+  {
+    "id": "q04",
+    "question": "What is the role of themes and plugins in WordPress?",
+    "relevant_sources": [
+      "wordpress_basics.md"
+    ]
+  },
+  {
+    "id": "q05",
+    "question": "What does a Shopify section schema define?",
+    "relevant_sources": [
+      "shopify_basics.md"
+    ]
+  },
+  {
+    "id": "q06",
+    "question": "What is Liquid used for in Shopify themes?",
+    "relevant_sources": [
+      "shopify_basics.md"
+    ]
+  },
+  {
+    "id": "q07",
+    "question": "What should be tested before publishing Shopify theme changes?",
+    "relevant_sources": [
+      "shopify_basics.md"
+    ]
+  },
+  {
+    "id": "q08",
+    "question": "How can SQL injection risk be reduced in PHP?",
+    "relevant_sources": [
+      "php_development.md"
+    ]
+  },
+  {
+    "id": "q09",
+    "question": "Why should PHP output be escaped when rendering HTML?",
+    "relevant_sources": [
+      "php_development.md"
+    ]
+  },
+  {
+    "id": "q10",
+    "question": "What is Composer in PHP development?",
+    "relevant_sources": [
+      "php_development.md"
+    ]
+  },
+  {
+    "id": "q11",
+    "question": "What types of WooCommerce products are available?",
+    "relevant_sources": [
+      "woocommerce.md"
+    ]
+  },
+  {
+    "id": "q12",
+    "question": "What should be tested before deploying custom WooCommerce functionality?",
+    "relevant_sources": [
+      "woocommerce.md"
+    ]
+  },
+  {
+    "id": "q13",
+    "question": "What are examples of useful on-page SEO practices?",
+    "relevant_sources": [
+      "seo_guidelines.md"
+    ]
+  },
+  {
+    "id": "q14",
+    "question": "How can structured data support SEO?",
+    "relevant_sources": [
+      "seo_guidelines.md"
+    ]
+  },
+  {
+    "id": "q15",
+    "question": "Which Core Web Vitals are listed in the performance document?",
+    "relevant_sources": [
+      "web_performance.md"
+    ]
+  },
+  {
+    "id": "q16",
+    "question": "What optimization approaches can improve web performance?",
+    "relevant_sources": [
+      "web_performance.md"
+    ]
+  },
+  {
+    "id": "q17",
+    "question": "What security controls should be used for website accounts?",
+    "relevant_sources": [
+      "website_security.md"
+    ]
+  },
+  {
+    "id": "q18",
+    "question": "How should application secrets be handled?",
+    "relevant_sources": [
+      "website_security.md"
+    ]
+  },
+  {
+    "id": "q19",
+    "question": "What should be considered when diagnosing a slow website hosted on a server?",
+    "relevant_sources": [
+      "hosting_and_servers.md"
+    ]
+  },
+  {
+    "id": "q20",
+    "question": "What operational safeguards are recommended for webhooks and API integrations?",
+    "relevant_sources": [
+      "api_integrations.md"
+    ]
+  }
+]
