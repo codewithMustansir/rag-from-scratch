@@ -58,46 +58,60 @@ Evidence:
 
 #function to generate an answer using a fallback OpenAI-compatible API, constructing a prompt with the question and retrieved evidence, and specifying a JSON format for the expected response.
 def _fallback_answer(question, retrieved):
-    import urllib.request
-    key=os.getenv("FALLBACK_API_KEY")
-    if not key: raise RuntimeError("FALLBACK_API_KEY not configured.")
-    base=os.getenv("FALLBACK_BASE_URL","https://api.groq.com/openai/v1").rstrip("/")
-    model=os.getenv("FALLBACK_MODEL","llama-3.3-70b-versatile")
-    evidence="\n\n".join(
-        f"[source={c['source']} chunk_id={c['chunk_id']}]\n{c['text']}"
-        for c in retrieved)
-    prompt=f"""Answer only from evidence; unsupported question must be answered exactly \"{REFUSAL}\".
-Return JSON with answer and citations array (source, chunk_id).
-Question: {question}
-Evidence: {evidence}"""
-    payload={"model":model,"temperature":0,"response_format":{"type":"json_object"},
-        "messages":[{"role":"user","content":prompt}]}
-    req=urllib.request.Request(base+"/chat/completions",
-        data=json.dumps(payload).encode(),
-        headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
-    with urllib.request.urlopen(req,timeout=45) as response:
-        body=json.loads(response.read())
-    choice=json.loads(body["choices"][0]["message"]["content"])
-    usage_meta=body.get("usage",{})
-    usage={"input_tokens":int(usage_meta.get("prompt_tokens",0) or 0),
-           "output_tokens":int(usage_meta.get("completion_tokens",0) or 0),
-           "total_tokens":int(usage_meta.get("total_tokens",0) or 0),
-           "provider":"OpenAI-compatible fallback", "model":model,
-           "pricing_note":"Fallback cost is not calculated; provider rates vary."}
-    return choice, usage
+    from groq import Groq
 
-def _record_cost(usage):
-    input_tokens=int(usage.get("input_tokens",0) or 0)
-    output_tokens=int(usage.get("output_tokens",0) or 0)
-    # Calculate only for Gemini at the configured standard global rates.
-    if usage.get("provider") == "Google Gemini":
-        cost=calculate_cost_usd(input_tokens, output_tokens)
-        record={**usage, "estimated_cost_usd":cost,
-                "input_rate_usd_per_million":0.30, "output_rate_usd_per_million":2.50,
-                "pricing_basis":"Gemini 3.5 Flash-Lite standard global list rates"}
-        log_usage(record, ROOT / "results" / "cost_log.jsonl")
-        return {**usage, "estimated_cost_usd":cost}
-    return usage
+    key = os.getenv("FALLBACK_API_KEY")
+    if not key:
+        raise RuntimeError("FALLBACK_API_KEY not configured.")
+
+    base = os.getenv(
+        "FALLBACK_BASE_URL",
+        "https://api.groq.com/openai/v1"
+    ).rstrip("/")
+    model = os.getenv("FALLBACK_MODEL", "openai/gpt-oss-120b")
+
+    evidence = "\n\n".join(
+        f"[source={c['source']} chunk_id={c['chunk_id']}]\n{c['text']}"
+        for c in retrieved
+    )
+
+    prompt = f"""Answer only from evidence.
+If the question is unsupported, answer exactly: "{REFUSAL}"
+Return valid JSON with:
+- answer: string
+- citations: array of objects containing source and chunk_id.
+
+Question: {question}
+
+Evidence:
+{evidence}"""
+
+    client = Groq(
+        api_key=key,
+        timeout=45.0,
+        max_retries=0
+    )
+
+    response = client.chat.completions.create(
+        model=model,
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0,
+        response_format={"type": "json_object"}
+    )
+
+    choice = json.loads(response.choices[0].message.content)
+
+    usage_meta = response.usage
+    usage = {
+        "input_tokens": _usage_value(usage_meta, "prompt_tokens"),
+        "output_tokens": _usage_value(usage_meta, "completion_tokens"),
+        "total_tokens": _usage_value(usage_meta, "total_tokens"),
+        "provider": "Groq",
+        "model": model,
+        "pricing_note": "Fallback cost is not calculated; provider rates vary."
+    }
+
+    return choice, usage
 
 def answer_question(question: str, retrieved: list[dict]) -> dict:
     if not retrieved: return {"answer":REFUSAL,"citations":[]}

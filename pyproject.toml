@@ -6,7 +6,9 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "certifi>=2026.11.20",
+    "fastapi>=0.170.1",
     "google-genai>=3.12.0",
+    "groq>=1.7.0",
     "httpx>=0.29.0",
     "numpy>=1.26",
     "pillow>=13.0.0",
@@ -14,6 +16,7 @@ dependencies = [
     "pytesseract>=0.3.13",
     "python-dotenv>=1.0",
     "sentence-transformers>=3.0",
+    "uvicorn>=0.58.0",
 ]
 
 [tool.uv]
